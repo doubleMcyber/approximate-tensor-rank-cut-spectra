@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the technical report when using this proof or its finite checks."
+type: software
+version: "0.1.0"
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+title: "Companion files for Approximate tensor rank of four-party states with matching cut spectra"
+authors:
+  - family-names: "Moenius"
+    given-names: "Marlon"
+    affiliation: "Stanford University"
+date-released: "2026-12-27"
+keywords:
+  - tensor rank
+  - border rank
+  - approximate tensor rank
+  - multipartite entanglement
+  - Schmidt spectrum
+preferred-citation:
+  type: report
+  title: "Approximate tensor rank of four-party states with matching cut spectra"
+  authors:
+    - family-names: "Moenius"
+      given-names: "Marlon"
+      affiliation: "Stanford University"
+  notes: "Preliminary technical report, version 0.1.0. 27 December 2026. SPDX identifiers are CC-BY-4.0 for the text and Apache-2.0 for checks/."

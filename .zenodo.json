@@ -1,0 +1,22 @@
+{
+  "upload_type": "publication",
+  "publication_type": "report",
+  "version": "0.1.0",
+  "license": "cc-by-4.0",
+  "title": "Approximate tensor rank of four-party states with matching cut spectra",
+  "creators": [
+    {
+      "name": "Moenius, Marlon",
+      "affiliation": "Stanford University"
+    }
+  ],
+  "description": "For every odd integer d at least 3 and D = 250d, explicit unit vectors E and H in the fourth tensor power of C^D have equal squared Schmidt spectra on all seven bipartitions and maximally mixed one-party reduced matrices. The least number of arbitrary complex product terms that approximates them within Euclidean error 1/10 is ceil(247.5 d) for E and between 247d + ceil((2d^2+d)/6) and 247d + ceil(d^2/2) for H. The bounds also hold for border rank. Includes the proofs and exact finite checks.",
+  "keywords": [
+    "tensor rank",
+    "border rank",
+    "approximate tensor rank",
+    "multipartite entanglement",
+    "Schmidt spectrum"
+  ],
+  "notes": "Preliminary technical report, version 0.1.0. 27 December 2026. SPDX identifiers are CC-BY-4.0 for the text and Apache-2.0 for checks/."
+}

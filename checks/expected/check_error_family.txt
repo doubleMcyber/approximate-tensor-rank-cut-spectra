@@ -1,0 +1,7 @@
+m=1 D=9: 7 cuts equal, 3 measured lists equal, 103 values of f; at e=1/10 (R(E'), lower R(H'), upper R(H')) = (21, 21, 27)
+m=2 D=54: 7 cuts equal, 3 measured lists equal, 105 values of f; at e=1/10 (R(E'), lower R(H'), upper R(H')) = (230, 231, 320)
+m=3 D=243: 7 cuts equal, 3 measured lists equal, 109 values of f; at e=1/10 (R(E'), lower R(H'), upper R(H')) = (2122, 2143, 3094)
+m=4 D=972: 7 cuts equal, 3 measured lists equal, 109 values of f; at e=1/10 (R(E'), lower R(H'), upper R(H')) = (18977, 19236, 28373)
+m=1 at e=1/10: the finite bounds do not separate the two costs
+control mixed orientations inside one flag rejected: grouped ranks [243, 243, 243] are below 729, the product over separately chosen cuts
+PASS

@@ -1,0 +1,18 @@
+minors on coordinate pairs 12,13,14,23,24,34: M [1, 1, 2, -1, -1, 1] C12 [0, 1, 1, 1, 1, -1]
+d=3 D=750: 7 cuts equal, 3 measured lists, 10 error levels, R(E)=743, R(H) in [745,746], unit approximants (743, 745, 746)
+d=5 D=1250: 7 cuts equal, 3 measured lists, 10 error levels, R(E)=1238, R(H) in [1245,1248], unit approximants (1238, 1245, 1248)
+d=9 D=2250: 7 cuts equal, 3 measured lists, 10 error levels, R(E)=2228, R(H) in [2252,2264], unit approximants (2228, 2252, 2265)
+d=3: lower bound on squared error 9/875 at 744 terms and 17/1750 at 745; basis truncation leaves 23/2250 at 745 and 11/1125 at 746. The value 745 or 746 is not decided.
+d, D, R(E), lower R(H), upper R(H), ratio bounds
+  3 750 743 745 746 1.0027 1.0040
+  5 1250 1238 1245 1248 1.0057 1.0081
+  9 2250 2228 2252 2264 1.0108 1.0162
+  101 25250 24998 28365 30048 1.1347 1.2020
+  1001 250250 247748 581415 748248 2.3468 3.0202
+  10001 2500250 2475248 35811915 52480248 14.4680 21.2020
+ratio certified to be at least 2 first at d=745, D=186250; ratio below 2 for all odd d from 3 to 495
+control d=2 rejected: spectra differ exactly on ['14|23']
+control one orientation used three times rejected: spectra differ on ['12|34', '13|24', '14|23']
+control wrong multiplier 1/2 rejected: outcome weights sum to 8/7
+control claim of 746 as a lower bound at d=3 rejected by the measured lists
+PASS

@@ -1,0 +1,509 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage{microtype,enumitem}
+\usepackage{xurl}
+\usepackage[unicode,hypertexnames=false,hidelinks,bookmarksnumbered=true]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\hypersetup{pdftitle={Approximate tensor rank of four-party states with matching cut spectra},
+ pdfauthor={Marlon Moenius},pdfsubject={Preliminary technical report, version 0.1.0}}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\bR}{\underline{R}}
+\newcommand{\fl}[2]{[#1]_{#2}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+
+% Proof steps are numbered consecutively through the report, as in proofs/PROOF.md.
+\newcounter{pstep}
+\newcommand{\step}[1]{\par\smallskip\noindent\refstepcounter{pstep}\label{#1}\textbf{\arabic{pstep}.}\enspace\ignorespaces}
+
+\title[Approximate tensor rank and cut spectra]{Approximate tensor rank of four-party states\\ with matching cut spectra}
+\author{Marlon Moenius}
+\makeatletter
+\g@addto@macro\@setauthors{\par\vspace{3pt}{\centering\normalfont\small Stanford University\par}}
+\makeatother
+\date{27 December 2026. Preliminary technical report, version 0.1.0}
+
+\begin{document}
+
+\begin{abstract}
+We compare the seven bipartite spectra of a four-party pure state with the number of product terms needed to approximate it. For a unit vector $T\in(\C^D)^{\otimes4}$ let $R(T)$ be the least $r$ such that some sum $X$ of $r$ arbitrary complex product tensors satisfies $\norm{T-X}_2\le1/10$. The factors, their norms and the support of $X$ are unrestricted. For every odd integer $d\ge3$ and $D=250d$ we give two explicit unit vectors $E_d,H_d\in(\C^D)^{\otimes4}$. They have the same squared Schmidt spectrum, with multiplicities, on each of the seven bipartitions, and all their one-party reduced matrices equal $I/D$. We prove that $R(E_d)=\ceil{247.5\,d}$ and that
+\[
+ 247d+\bigl\lceil(2d^2+d)/6\bigr\rceil\ \le\ R(H_d)\ \le\ 247d+\bigl\lceil d^2/2\bigr\rceil .
+\]
+The same bounds hold when $X$ may be a limit of sums of $r$ product tensors. The two costs therefore grow linearly and quadratically in $D$. For $d=3$ we get $R(E_3)=743$ and $R(H_3)\in\{745,746\}$, and which of the two values is correct is open. The lower bound applies a three-outcome measurement at one party and truncates each outcome on its own bipartition. A second pair, independent of the error, has different growth exponents at every fixed error in $(0,1)$. That statement is asymptotic, and its exponents are close together at error $1/10$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A pure state of four parties has seven bipartitions, and each of them yields a list of squared Schmidt coefficients. We ask how far these seven lists determine the number of product vectors needed to approximate the state at a fixed error. They do not determine even its order of growth. This remains true when all four local dimensions are equal and every one-party reduced matrix is maximally mixed.
+
+\begin{definition}\label{def:cost}
+Let $T\in V=(\C^D)^{\otimes4}$ be a unit vector and let $e\ge0$. A tensor in $V$ has \emph{rank at most $r$} if it is a sum of $r$ product tensors $x_1\otimes x_2\otimes x_3\otimes x_4$ with arbitrary $x_i\in\C^D$, zero included. Put
+\[
+ R_e(T)=\min\{r\in\Z_{\ge0}:\ \norm{T-X}_2\le e\ \text{for some $X\in V$ of rank at most $r$}\}.
+\]
+Let $\bR_e(T)$ be defined in the same way, with $X$ ranging over all limits in $V$ of sequences of tensors of rank at most $r$. Then $\bR_e(T)\le R_e(T)$.
+\end{definition}
+
+The error is measured in the Euclidean norm on $V$. One product term costs one unit. Its coefficient is an arbitrary complex number, and there is no bound on the norms of the factors or on cancellation between terms. The approximant $X$ need not be normalized and may be supported anywhere. Remark~\ref{rem:unit} treats unit approximants.
+
+\begin{theorem}\label{thm:main}
+Let $d\ge3$ be an odd integer and put $D=250d$. The tensors $E_d,H_d\in(\C^D)^{\otimes4}$ defined in \eqref{eq:E} and \eqref{eq:H} are unit vectors with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item On each of the seven bipartitions of $\{1,2,3,4\}$ the squared Schmidt spectra of $E_d$ and $H_d$ are equal, with multiplicities. Every one-party reduced matrix of $E_d$ and of $H_d$ equals $I/D$.
+\item $\bR_{1/10}(E_d)=R_{1/10}(E_d)=\ceil{247.5\,d}$.
+\item $247d+\bigl\lceil(2d^2+d)/6\bigr\rceil\ \le\ \bR_{1/10}(H_d)\ \le\ R_{1/10}(H_d)\ \le\ 247d+\bigl\lceil d^2/2\bigr\rceil$.
+\end{enumerate}
+Consequently, as $d\to\infty$ through the odd integers,
+\begin{equation}\label{eq:exponents}
+ \frac{\log R_{1/10}(E_d)}{\log D}\to1,\qquad \frac{\log R_{1/10}(H_d)}{\log D}\to2,
+\end{equation}
+and the same holds with $\bR$ in place of $R$.
+\end{theorem}
+
+Part (a) is proved in Section~\ref{sec:spectra} and parts (b) and (c) in Section~\ref{sec:cost}. The limits \eqref{eq:exponents} follow from (b) and (c), since $d=D/250$. In terms of $D$, part (c) gives
+\begin{equation}\label{eq:inD}
+ 0.988\,D+\frac{D^2}{187500}+\frac{D}{1500}\ \le\ R_{1/10}(H_d)\ \le\ 0.988\,D+\frac{D^2}{125000}+1 .
+\end{equation}
+
+\subsection*{Idea of the proof}
+Both states are superpositions of $250$ four-party blocks, with a flag stored at every site to keep the blocks orthogonal. In $E_d$ two blocks have large Schmidt rank on every balanced cut. In $H_d$ there are three blocks, each of which has small Schmidt rank on exactly one balanced cut, a different one for each block. On any single cut the two states then look alike. A product expansion of $H_d$ has to serve all three balanced cuts at once. We make this quantitative with a three-outcome measurement at party~1, and flatten outcome $j$ across the cut $1j$. The squared errors of the three outcomes add up to the squared error of the approximant.
+
+\subsection*{Scope}
+A lower bound computed from the Schmidt spectra on separate bipartitions takes the same value on $E_d$ and $H_d$. We do not claim that every entanglement measure, or every quantity built from reduced matrices, fails to separate them. The number $R_e$ counts product terms. It is not a circuit size or a preparation time. The proof uses no conjecture, no additivity of tensor rank under direct sums, which fails in general \cite{Shitov}, and no value of the matrix multiplication exponent.
+
+The bare fact that matching spectra on all cuts allow different growth of approximation costs also follows from a simpler example with unequal local dimensions, given in Section~\ref{sec:simple}. The lower-bound idea is the same there. What Theorem~\ref{thm:main} adds is the list of properties in (a), equal growing local dimensions, and explicit bounds with exponents $1$ and $2$. Section~\ref{sec:related} compares the result with the literature. The search was bounded, and novelty is unknown.
+
+\section{Conventions and two lemmas}\label{sec:lemmas}
+
+All spaces are finite-dimensional over $\C$, with a fixed orthonormal basis at each site. For a nonempty proper subset $S\subset\{1,2,3,4\}$ let $\fl TS$ be the matrix of $T$ with rows indexed by the basis of the sites in $S$ and columns by the basis of the other sites. The \emph{squared Schmidt spectrum} of $T$ on the cut $S|S^c$ is the multiset of nonzero squared singular values of $\fl TS$. It is the nonzero spectrum of the reduced matrix on either side. The dimensions fix the number of zero eigenvalues, so equality of these multisets includes the zeros. There are four one-party cuts and three balanced cuts $12|34$, $13|24$, $14|23$. For a matrix $A$ with singular values $\sigma_1\ge\sigma_2\ge\cdots$, continued by zeros, put
+\begin{equation}\label{eq:tau}
+ \tau_r(A)=\sum_{k>r}\sigma_k(A)^2 .
+\end{equation}
+
+\begin{lemma}[Eckart and Young \cite{EY}]\label{lem:trunc}
+Let $A,B$ be complex matrices of the same size with $\rank B\le r$. Then $\norm{A-B}_2^2\ge\tau_r(A)$.
+\end{lemma}
+\begin{proof}
+\step{st:trunc} Let $P$ be the orthogonal projection onto the column space of $B$. Then $(I-P)B=0$, so $\norm{A-B}_2^2\ge\norm{(I-P)A}_2^2=\norm A_2^2-\tr(PAA^*)$. In an orthonormal eigenbasis $u_k$ of the Gram matrix $AA^*$ we have $\tr(PAA^*)=\sum_k\sigma_k(A)^2\ip{u_k}{Pu_k}$. The weights $\ip{u_k}{Pu_k}$ lie in $[0,1]$ and add up to at most $r$, so the trace is at most the sum of the $r$ largest $\sigma_k(A)^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:meas}
+Let $K_1,\dots,K_m$ be linear operators on $\C^D$ with $\sum_jK_j^*K_j=I$, acting on site $1$, and let $S_1,\dots,S_m$ be nonempty proper subsets of $\{1,2,3,4\}$. If $T,X\in V$ and $X$ has rank at most $r$, or is a limit of tensors of rank at most $r$, then
+\begin{equation}\label{eq:meas}
+ \norm{T-X}_2^2\ \ge\ \sum_{j=1}^m\tau_r\bigl(\fl{K_jT}{S_j}\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{st:iso} For every $Y\in V$ we have $\sum_j\norm{K_jY}_2^2=\ip{Y}{(\sum_jK_j^*K_j)Y}=\norm Y_2^2$. Take $Y=T-X$.
+\step{st:rank} The operator $K_j$ maps a product tensor to a product tensor, whose matrix on any cut has rank at most $1$. So $\fl{K_jX}{S_j}$ has rank at most $r$ if $X$ does. This passes to limits, because the vanishing of all minors of order $r+1$ is a closed condition. Lemma~\ref{lem:trunc} gives $\norm{K_jT-K_jX}_2^2\ge\tau_r(\fl{K_jT}{S_j})$ for each $j$. Sum over $j$.
+\end{proof}
+
+Nothing is assumed about the support of $X$. If $X$ moves weight between parts of $T$ or puts weight outside the support of $T$, that error is counted in \eqref{eq:meas}. With $m=1$ and $K_1=I$ the lemma is the usual bound from one cut.
+
+\section{The two states}\label{sec:construction}
+
+Fix an odd integer $d\ge3$. For a finite set $W$ of words of length four let $\ket W=|W|^{-1/2}\sum_{w\in W}\ket{w_1w_2w_3w_4}$. In the following lists $x$ and $y$ run independently over $\Z/d$.
+\begin{equation}\label{eq:words}
+\begin{aligned}
+ G&=\{(x,x,x,x)\}, & |G|&=d,\\
+ M&=\{(x,y,x+y,x+2y)\}, & |M|&=d^2,\\
+ C_{12}&=\{(x,x,y,x+y)\}, & |C_{12}|&=d^2,\\
+ C_{13}&=\{(x,y,x,x+y)\}, & |C_{13}|&=d^2,\\
+ C_{14}&=\{(x,x+y,y,x)\}, & |C_{14}|&=d^2.
+\end{aligned}
+\end{equation}
+The list $C_{13}$ is $C_{12}$ with sites $2$ and $3$ exchanged, and $C_{14}$ is $C_{12}$ with sites $2$ and $4$ exchanged. The index names the two sites that carry the same symbol.
+
+These blocks are the four-party states of Gaeta, Klimov and Lawrence \cite[Eqs.~(6), (8), (9)]{GKL}. The list $G$ is their Eq.~(6), and $C_{12}$ is their Eq.~(9) with parameter $0$. Their Eq.~(8) has the words $(i,i-k,k,i+k)$. Put $i=x+y$, $k=y$ and read the sites in the order $2,3,1,4$ to obtain $M$. We prove what we need directly for all odd $d$, composite values included.
+
+Each site has the orthonormal basis $\ket{b,x}$ with a \emph{flag} $b\in\{0,\dots,249\}$ and a symbol $x\in\Z/d$, so the local dimension is $D=250d$. Let $\ket{b;W}$ be the state $\ket W$ with the flag $b$ attached at every site,
+\begin{equation}\label{eq:flag}
+ \ket{b;W}=|W|^{-1/2}\sum_{w\in W}\ket{b,w_1}\otimes\ket{b,w_2}\otimes\ket{b,w_3}\otimes\ket{b,w_4}.
+\end{equation}
+Define
+\begin{align}
+ E_d&=\frac1{\sqrt{250}}\Bigl(\sum_{b=0}^{246}\ket{b;G}+\ket{247;M}+\ket{248;M}+\ket{249;G}\Bigr),\label{eq:E}\\
+ H_d&=\frac1{\sqrt{250}}\Bigl(\sum_{b=0}^{246}\ket{b;G}+\ket{247;C_{12}}+\ket{248;C_{13}}+\ket{249;C_{14}}\Bigr).\label{eq:H}
+\end{align}
+The $250$ summands are orthonormal, so $E_d$ and $H_d$ are unit vectors. They have $248d+2d^2$ and $247d+3d^2$ nonzero entries. The flag is part of each of the four sites and is counted in $D$. There is no fifth party.
+
+\section{The seven spectra}\label{sec:spectra}
+
+\begin{proposition}\label{prop:blocks}
+Let $d\ge3$ be odd. Each of the blocks $G,M,C_{12},C_{13},C_{14}$ has all one-party reduced matrices equal to $I/d$. On each balanced cut the nonzero squared Schmidt coefficients of a block are all equal to $1/n$, with multiplicity $n$, where $n$ is given by
+\begin{equation}\label{eq:blockranks}
+\begin{array}{lccccc}
+\toprule
+\text{Cut} & G & M & C_{12} & C_{13} & C_{14}\\
+\midrule
+12|34 & d & d^2 & d & d^2 & d^2\\
+13|24 & d & d^2 & d^2 & d & d^2\\
+14|23 & d & d^2 & d^2 & d^2 & d\\
+\bottomrule
+\end{array}
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{st:minors} \emph{Which pairs of coordinates determine a word.} In $M$ and $C_{12}$ the coordinates are linear forms in $(x,y)$. Two of them determine $(x,y)$ if and only if their $2\times2$ minor is a unit in $\Z/d$. For the pairs $12,13,14,23,24,34$ the minors are
+\begin{equation}\label{eq:minors}
+ M:\ 1,\,1,\,2,\,-1,\,-1,\,1,\qquad\qquad C_{12}:\ 0,\,1,\,1,\,1,\,1,\,-1 .
+\end{equation}
+Since $d$ is odd, $2$ is a unit. So every pair determines the word in $M$, and every pair except $12$ does in $C_{12}$.
+
+\step{st:singles} \emph{One-party matrices.} In each block any three coordinates determine the word. This is clear for $G$ and follows from step~\ref{st:minors} for the others. Hence the one-party reduced matrices are diagonal. Each coordinate takes every value in $\Z/d$ equally often, because it is $x$, $y$, $x+y$ or $x+2y$. So the matrices are $I/d$.
+
+\step{st:full} \emph{Cuts on which both sides determine the word.} There the flattening has at most one nonzero entry in each row and column, and all $|W|$ nonzero entries equal $|W|^{-1/2}$. It is a scaled permutation matrix bordered by zeros, with $|W|$ squared singular values $1/|W|$. This covers all balanced cuts of $G$ and $M$, and the cuts $13|24$ and $14|23$ of $C_{12}$.
+
+\step{st:low} \emph{The cut $12|34$ of $C_{12}$.} The rows are labelled $(x,x)$ and the columns $(y,x+y)$. The column determines the word, so rows with different $x$ have disjoint supports. Each of the $d$ nonzero rows has $d$ entries $1/d$ and squared norm $1/d$. The Gram matrix of the rows is $1/d$ times the identity on these $d$ labels. This gives $n=d$. Exchanging sites $2$ and $3$ exchanges the cuts $12|34$ and $13|24$, and exchanging sites $2$ and $4$ exchanges $12|34$ and $14|23$. The columns for $C_{13}$ and $C_{14}$ follow.
+\end{proof}
+
+\begin{proposition}\label{prop:spectra}
+Let $d\ge3$ be odd. The one-party reduced matrices of $E_d$ and $H_d$ all equal $I/D$. On each of the cuts $12|34$, $13|24$, $14|23$ both states have the squared Schmidt spectrum
+\begin{equation}\label{eq:spectrum}
+ \frac1{250d}\ \text{ with multiplicity } 248d,\qquad \frac1{250d^2}\ \text{ with multiplicity } 2d^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{st:direct} On every cut each side contains a site and can read the flag. The flattening is therefore a direct sum over $b$ of $250^{-1/2}$ times the flattening of the $b$-th block, up to zero rows and columns. Its squared singular values are those of the blocks divided by $250$. For a single site this gives $I/(250d)=I/D$ by step~\ref{st:singles}.
+
+\step{st:collect} On a balanced cut the $248$ blocks $G$ in $E_d$ contribute $248d$ values $1/(250d)$, and the two blocks $M$ contribute $2d^2$ values $1/(250d^2)$. In $H_d$ the $247$ blocks $G$ contribute $247d$ values $1/(250d)$. By \eqref{eq:blockranks} exactly one of $C_{12},C_{13},C_{14}$ has $n=d$ on the given cut and contributes $d$ more values $1/(250d)$. The other two contribute $2d^2$ values $1/(250d^2)$. Both lists are \eqref{eq:spectrum}.
+\end{proof}
+
+Three-party subsets are complements of single sites, so Theorem~\ref{thm:main}(a) is proved. The $2d^2$ small coefficients come from the same two flags of $E_d$ on every balanced cut. In $H_d$ the pair of flags that carries them changes with the cut.
+
+\section{The cost at error one tenth}\label{sec:cost}
+
+\subsection{The state \texorpdfstring{$E_d$}{E}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b)]
+\step{st:Elow} \emph{Lower bound.} Let $X$ have rank at most $r<247.5\,d$, or be a limit of such tensors. By \eqref{eq:spectrum} the $248d$ largest squared singular values of $E_d$ on a balanced cut are $1/(250d)$. Lemma~\ref{lem:meas} with one outcome gives $\norm{E_d-X}_2^2\ge1-r/(250d)>1/100$.
+
+\step{st:Eup} \emph{Upper bound.} The expansion \eqref{eq:E} contains $248d$ orthonormal product vectors $\ket{b,x}^{\otimes4}$ from the blocks $G$, each with coefficient $(250d)^{-1/2}$. Since $d$ is odd, $r=\ceil{247.5\,d}=(495d+1)/2\le248d$. Let $X$ be the sum of $r$ of these terms with their coefficients. Then
+\begin{equation}\label{eq:Eerror}
+ \norm{E_d-X}_2^2=1-\frac r{250d}=\frac{5d-1}{500d}<\frac1{100}.\qedhere
+\end{equation}
+\end{proof}
+
+\subsection{Upper bound for \texorpdfstring{$H_d$}{H}}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:main}(c)]
+\step{st:Hup} Let $X$ consist of the $247d$ terms of \eqref{eq:H} with flag at most $246$ and any $q=\ceil{d^2/2}=(d^2+1)/2$ of the $d^2$ terms of $\ket{247;C_{12}}$, with their coefficients in $H_d$. The omitted terms are orthogonal, so
+\begin{equation}\label{eq:Herror}
+ \norm{H_d-X}_2^2=1-\frac{247}{250}-\frac q{250d^2}=\frac{5d^2-1}{500d^2}<\frac1{100}.\qedhere
+\end{equation}
+\end{proof}
+
+\subsection{Lower bound for \texorpdfstring{$H_d$}{H}}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{thm:main}(c)]
+\step{st:K} \emph{The measurement.} For $j\in\{2,3,4\}$ the flag of $C_{1j}$ in $H_d$ is $b_j=245+j$. Let $K_j$ be the diagonal operator on $\C^D$ with $K_j\ket{b,x}=\sqrt{\kappa_j(b)}\,\ket{b,x}$ and
+\begin{equation}\label{eq:kappa}
+ \kappa_j(b)=
+ \begin{cases}
+  1/3, & 0\le b\le246,\\
+  1/(2d+1), & b=b_j,\\
+  d/(2d+1), & b\in\{247,248,249\},\ b\ne b_j.
+ \end{cases}
+\end{equation}
+For $b\le246$ the three values add up to $1$. For each of the flags $247,248,249$ one value is $1/(2d+1)$ and two are $d/(2d+1)$, which again add up to $1$. So $\sum_jK_j^*K_j=I$ on all of $\C^D$. Let $K_j$ act on site $1$.
+
+\step{st:lists} \emph{The measured spectra.} Flatten $K_jH_d$ across the cut $1j$ versus the other two sites. As in step~\ref{st:direct} this is a direct sum over flags, with the $b$-th block now multiplied by $\sqrt{\kappa_j(b)/250}$. By \eqref{eq:blockranks} the squared singular values are
+\begin{equation}\label{eq:lists}
+\begin{array}{llll}
+\toprule
+\text{Flags} & \text{Block} & \text{Squared singular value} & \text{Multiplicity}\\
+\midrule
+0,\dots,246 & G & \frac13\cdot\frac1{250}\cdot\frac1d=\alpha & 247d\\[2pt]
+b_j & C_{1j} & \frac1{2d+1}\cdot\frac1{250}\cdot\frac1d=\beta & d\\[2pt]
+\text{the other two} & C_{1k},\ k\ne j & \frac d{2d+1}\cdot\frac1{250}\cdot\frac1{d^2}=\beta & 2d^2\\
+\bottomrule
+\end{array}
+\end{equation}
+with
+\begin{equation}\label{eq:alphabeta}
+ \alpha=\frac1{750d},\qquad\beta=\frac1{250d(2d+1)},\qquad\alpha>\beta .
+\end{equation}
+For every $j$ the list in decreasing order is $\alpha$ repeated $247d$ times, followed by $\beta$ repeated $2d^2+d$ times. Its sum is $\frac{247}{750}+\frac1{250}=\frac13$.
+
+\step{st:key} \emph{Conclusion.} Let $X$ have rank at most $r$, or be a limit of such tensors, and suppose $\norm{H_d-X}_2\le1/10$. By Lemma~\ref{lem:meas},
+\begin{equation}\label{eq:key}
+ \frac1{100}\ \ge\ \sum_{j=2}^4\tau_r\bigl(\fl{K_jH_d}{\{1,j\}}\bigr)=1-3c_r,
+\end{equation}
+where $c_r$ is the sum of the $r$ largest entries of the common list. So $3c_r\ge\frac{99}{100}=\frac{247.5}{250}$. The first $247d$ entries give $3\cdot247d\,\alpha=\frac{247}{250}$, which is too small. Hence $r>247d$. Every further entry adds at most $3\beta$ to $3c_r$, so
+\begin{equation}\label{eq:count}
+ (r-247d)\cdot\frac3{250d(2d+1)}\ \ge\ \frac{0.5}{250},\qquad\text{that is}\qquad r-247d\ \ge\ \frac{2d^2+d}6 .
+\end{equation}
+Since $r$ is an integer, $r\ge247d+\ceil{(2d^2+d)/6}$.
+\end{proof}
+
+The estimate \eqref{eq:key} adds squared errors over the outcomes. It does not add ranks, and it does not condition on an outcome or divide by its probability.
+
+\begin{remark}[A shorter argument for the exponent]\label{rem:short}
+\step{st:short} Let $X$ and $r$ be as in step~\ref{st:key}, and let $\Pi_b$ project all four sites onto the flag $b$. The projections $\Pi_{247},\Pi_{248},\Pi_{249}$ are mutually orthogonal and do not increase rank. For the flag $b_j$ choose a balanced cut other than $1j$ versus the rest. There $\Pi_{b_j}H_d$ has $d^2$ equal squared singular values with sum $1/250$. Lemma~\ref{lem:trunc} on the three flags gives
+\begin{equation}\label{eq:short}
+ \frac1{100}\ \ge\ \frac3{250}\max\Bigl(0,1-\frac r{d^2}\Bigr),\qquad\text{so}\qquad r\ge\frac{d^2}6 .
+\end{equation}
+This gives exponent $2$ with weaker lower-order terms.
+\end{remark}
+
+\subsection{Distance from the local unitary orbit}
+
+\begin{proposition}\label{prop:lu}
+Let $d\ge3$ be odd, and let $U$ be a composition of local unitaries, a permutation of the four parties and a global phase. Then
+\begin{equation}\label{eq:lu}
+ \norm{H_d-UE_d}_2\ \ge\ \sqrt{\frac3{250}\Bigl(1-\frac1{2d+1}\Bigr)}-\sqrt{\frac2{250}}\ >\ 0 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{st:lu} Let $X$ be the sum of the $248d$ terms of $E_d$ from the blocks $G$. Then $\norm{E_d-X}_2^2=2/250$, and $UX$ has rank at most $248d$. The measured lists at $r=248d$ omit $2d^2$ entries $\beta$ in each outcome, so Lemma~\ref{lem:meas} gives $\norm{H_d-UX}_2^2\ge6d^2\beta=\frac{6d}{250(2d+1)}$. This is the first term in \eqref{eq:lu}, squared. Now use the triangle inequality. The difference is positive because $6d>2(2d+1)$ for $d>1$.
+\end{proof}
+
+\section{Small values, other errors and unit approximants}\label{sec:examples}
+
+\begin{example}[The case $d=3$, partly open]\label{ex:three}
+\step{st:three} Here $D=750$. On a balanced cut both states have $744$ squared coefficients $1/750$ and $18$ squared coefficients $1/2250$. For $E_3$, $742$ terms leave squared error at least $8/750>1/100$, and $743$ terms reach $7/750<1/100$. So $R_{1/10}(E_3)=743$. For $H_3$ the common measured list is $1/2250$ repeated $741$ times and $1/5250$ repeated $21$ times. The bound \eqref{eq:key} gives squared error at least $18/1750>1/100$ at $744$ terms, but only $17/1750<1/100$ at $745$ terms. The truncation in step~\ref{st:Hup} has squared error $22/2250<1/100$ with $746$ terms, and with one term fewer it has $23/2250>1/100$. Therefore
+\begin{equation}\label{eq:three}
+ R_{1/10}(H_3)\in\{745,746\}.
+\end{equation}
+We do not know which value is correct. We have neither an approximant with $745$ terms nor a proof that none exists. For general $d$ the two bounds in Theorem~\ref{thm:main}(c) differ by $d^2/6$ to leading order, and the exact value is open for every $d$ in Table~\ref{tab:values}.
+\end{example}
+
+\begin{table}[ht]\centering
+\begin{tabular}{rrrrrcc}
+\toprule
+$d$ & $D$ & $R(E_d)$ & lower, $R(H_d)$ & upper, $R(H_d)$ & \multicolumn{2}{c}{$R(H_d)/R(E_d)$ between}\\
+\midrule
+3 & 750 & 743 & 745 & 746 & 1.0027 & 1.0040\\
+5 & 1250 & 1238 & 1245 & 1248 & 1.0057 & 1.0081\\
+9 & 2250 & 2228 & 2252 & 2264 & 1.0108 & 1.0162\\
+101 & 25250 & 24998 & 28365 & 30048 & 1.1347 & 1.2020\\
+1001 & 250250 & 247748 & 581415 & 748248 & 2.3468 & 3.0202\\
+10001 & 2500250 & 2475248 & 35811915 & 52480248 & 14.4680 & 21.2020\\
+\bottomrule
+\end{tabular}
+\caption{Values of the formulas in Theorem~\ref{thm:main} at error $1/10$. The last two columns are rounded.}\label{tab:values}
+\end{table}
+
+At small $d$ the two costs are close, because the $247$ common flags account for most of both. The upper bound in Theorem~\ref{thm:main}(c) keeps the ratio below $2$ for all odd $d\le495$. The lower bound certifies a ratio of at least $2$ from $d=745$ on, where $D=186250$.
+
+\begin{proposition}[Other errors]\label{prop:window}
+Let $d\ge3$ be odd, $0\le e\le1$ and $t=250e^2$. Then $R_e(E_d)=\bR_e(E_d)$ has the value in the second column below, and $\bR_e(H_d)\le R_e(H_d)$ both lie between the values in the third and fourth columns.
+\begin{equation}\label{eq:window}
+\begin{array}{llll}
+\toprule
+\text{Range} & R_e(E_d) & \text{Lower bound for }H_d & \text{Upper bound for }H_d\\
+\midrule
+0\le t\le2 & 248d+\ceil{(2-t)d^2} & 247d+\ceil{(3-t)(2d^2+d)/3} & 247d+\ceil{(3-t)d^2}\\[2pt]
+2\le t\le3 & \ceil{(250-t)d} & 247d+\ceil{(3-t)(2d^2+d)/3} & 247d+\ceil{(3-t)d^2}\\[2pt]
+3\le t\le250 & \ceil{(250-t)d} & \ceil{(250-t)d} & \ceil{(250-t)d}\\
+\bottomrule
+\end{array}
+\end{equation}
+For fixed $e<1$ the growth exponents of $R_e(E_d)$ and $R_e(H_d)$ in $D$ differ exactly when $2\le t<3$, that is, for $\sqrt{2/250}\le e<\sqrt{3/250}$, or about $0.0894\le e<0.1095$.
+\end{proposition}
+\begin{proof}
+\step{st:winE} \emph{The state $E_d$.} The squared coefficients of its basis products are exactly the list \eqref{eq:spectrum}. Keeping the largest ones attains the bound of Lemma~\ref{lem:trunc} on a balanced cut. So $R_e(E_d)=\bR_e(E_d)$ is the least $r$ for which the $r$ largest entries of \eqref{eq:spectrum} add up to at least $1-e^2=(250-t)/250$. The first $248d$ entries add up to $248/250$. This gives the second column.
+
+\step{st:winH} \emph{The state $H_d$.} By Lemma~\ref{lem:meas} and step~\ref{st:lists}, the $r$ largest entries of the list $3\alpha=1/(250d)$, taken $247d$ times, and $3\beta=3/(250(2d^2+d))$, taken $2d^2+d$ times, must add up to at least $(250-t)/250$. This gives the third column. For the fourth, keep words of $G$ from the flags up to $246$ first and then words of $C_{12},C_{13},C_{14}$, whose squared coefficients are $1/(250d^2)$. The statement about exponents is read off from the table. For $t<2$ both costs are quadratic in $d$, and for $3\le t<250$ both are linear.
+\end{proof}
+
+The number of flags was chosen for the error $1/10$, where $t=2.5$. The pair in Theorem~\ref{thm:main} depends on this choice.
+
+\begin{remark}[Unit approximants]\label{rem:unit}
+\step{st:unit} Suppose the approximant is required to be a unit vector within Euclidean distance $e<\sqrt2$ of $T$. For $Y\ne0$ of rank at most $r$ put $F=|\ip TY|^2/\norm Y_2^2$. Optimizing a scalar multiple of $Y$ gives the least squared error $1-F$. Optimizing the phase of the normalized vector gives the least squared error $2-2\sqrt F$. Since
+\begin{equation}\label{eq:unit}
+ 2-2\sqrt F\le e^2\iff\sqrt F\ge1-\frac{e^2}2\iff1-F\le e^2-\frac{e^4}4,
+\end{equation}
+the requirement of unit norm amounts to replacing $e^2$ by $e^2-e^4/4$ in Proposition~\ref{prop:window}. The same applies to limits. At $e=1/10$ this changes $t=2.5$ to $t=2.49375$. The exponents remain $1$ and $2$, and for $d=3$ the integers $743$, $745$ and $746$ do not change.
+\end{remark}
+
+\section{A pair independent of the error}\label{sec:scales}
+
+This section concerns a different pair of families. Its states do not depend on the error, and its growth exponents differ at every fixed error in $(0,1)$. The result is asymptotic. At error $1/10$ the exponents are $1.985$ and $1.99$, a difference of $0.005$, compared with $1$ and $2$ in Theorem~\ref{thm:main}.
+
+Let $m\ge1$ and $d=3^m$. Each site carries a flag $(i,a)$ with $1\le i\le m$ and $a\in\{2,3,4\}$, together with $m$ digits in $\Z/3$. The local dimension is $D=3m\cdot3^m$ at all four sites. For $B\in\{G,M,C_{12},C_{13},C_{14}\}$ let $B^{(i)}$ be the set of four-tuples of digit strings in which each of the first $i$ digit positions carries a word of $B$ over $\Z/3$ and each of the last $m-i$ positions carries a word of $G$ over $\Z/3$, independently. All digits of one party stay at one site. Put
+\begin{equation}\label{eq:family}
+\begin{aligned}
+ E'_m&=\frac1{\sqrt{3m}}\sum_{i=1}^m\Bigl(\ket{(i,2);G^{(i)}}+\ket{(i,3);M^{(i)}}+\ket{(i,4);M^{(i)}}\Bigr),\\
+ H'_m&=\frac1{\sqrt{3m}}\sum_{i=1}^m\sum_{a=2}^4\ket{(i,a);C_{1a}^{(i)}} .
+\end{aligned}
+\end{equation}
+
+\begin{theorem}\label{thm:scales}
+For every $m\ge1$ the unit vectors $E'_m$ and $H'_m$ have equal squared Schmidt spectra on all seven cuts, and all their one-party reduced matrices equal $I/D$. For every fixed real $e$ with $0<e<1$, as $m\to\infty$,
+\begin{equation}\label{eq:scaleexp}
+ \frac{\log R_e(E'_m)}{\log D}\to\max\Bigl(1,\,2-\frac{3e^2}2\Bigr),\qquad
+ \frac{\log R_e(H'_m)}{\log D}\to2-e^2 .
+\end{equation}
+The limits differ by $\min(e^2/2,\,1-e^2)>0$. The same limits hold for $\bR_e$.
+\end{theorem}
+\begin{proof}
+\step{st:scspec} \emph{Spectra.} On any cut the flattening of $\ket{B^{(i)}}$ is a Kronecker product over the digit positions, so Proposition~\ref{prop:blocks} at modulus $3$ gives its squared singular values. The one-party matrices are $I/d$. On a balanced cut $G^{(i)}$ has $d$ values $1/d$, and $M^{(i)}$ has $9^i3^{m-i}=d3^i$ values $1/(d3^i)$. The block $C_{1a}^{(i)}$ has $d$ values $1/d$ on the cut $1a$ versus the rest, and $d3^i$ values $1/(d3^i)$ on the other two. The flags give a direct sum as in step~\ref{st:direct}. So the one-party matrices are $I/D$, and on every balanced cut both states have
+\begin{equation}\label{eq:scalespec}
+ \frac1{3md}\ \text{ with multiplicity } md,\qquad\frac1{3md3^i}\ \text{ with multiplicity } 2d3^i\quad(1\le i\le m).
+\end{equation}
+
+\step{st:scE} \emph{Cost of $E'_m$.} Fix $e\in(0,1)$ and put $f=1-e^2$. The squared coefficients of the basis products of $E'_m$ are exactly the list \eqref{eq:scalespec}. As in step~\ref{st:winE}, $R_e(E'_m)=\bR_e(E'_m)$ is the least $r$ for which the $r$ largest entries add up to at least $f$. The first $md$ entries add up to $1/3$. If $f\le1/3$ then $r=\ceil{3mdf}$ and the exponent is $1$. If $f>1/3$ put $u=(3f-1)/2\in(0,1)$ and $k=\floor{mu}$. Each level $i$ carries mass $2/(3m)$, and the mass still needed after the first $md$ entries is $mu$ times this. So levels $1,\dots,k$ are used completely and no level beyond $k+1$ is used. For $k\ge1$ this gives
+\begin{equation}\label{eq:scE}
+ 2d3^k\ \le\ r\ \le\ md+\sum_{i=1}^{k+1}2d3^i\ \le\ md+3d\,3^{k+1} .
+\end{equation}
+Since $\log_3D=m+O(\log m)$, the exponent is $1+u=2-\frac32e^2$, which exceeds $1$ exactly when $f>1/3$.
+
+\step{st:scup} \emph{Upper bound for $H'_m$.} Let $k=\ceil{mf}\le m$ and keep all basis products in the levels $i\le k$. Their squared weight is $k/m\ge f$, and their number is $\sum_{i\le k}3d3^i=O(d\,3^{mf})$.
+
+\step{st:sclow} \emph{Lower bound for $H'_m$.} Let $X$ have rank at most $r$, or be a limit of such tensors, with $\norm{H'_m-X}_2\le e$. Let $\Pi_{i,a}$ project all four sites onto the flag $(i,a)$. These projections are mutually orthogonal and do not increase rank. For each flag use a balanced cut other than $1a$ versus the rest. There $\Pi_{i,a}H'_m$ has $d3^i$ equal squared singular values with sum $1/(3m)$. Lemma~\ref{lem:trunc} gives $e^2\ge\sum_{i,a}\frac1{3m}\max\bigl(0,1-r/(d3^i)\bigr)$, that is,
+\begin{equation}\label{eq:sclow}
+ mf\ \le\ \sum_{i=1}^m\min\Bigl(1,\frac r{d3^i}\Bigr).
+\end{equation}
+If $r<d$ the right side is less than $\frac12$, which is impossible for large $m$. If $r\ge d$ let $k=\floor{\log_3(r/d)}$. The terms with $i\le k$ contribute at most $k$. The others contribute at most $\frac rd\cdot\frac{3^{-k}}2<\frac32$. Hence
+\begin{equation}\label{eq:scfinal}
+ mf\le\log_3(r/d)+\tfrac32,\qquad r\ge d\,3^{mf-3/2} .
+\end{equation}
+With step~\ref{st:scup} the exponent is $1+f=2-e^2$. The differences of the exponents are $\frac12e^2$ if $f\ge1/3$ and $1-e^2$ if $f\le1/3$.
+\end{proof}
+
+The limits \eqref{eq:scaleexp} are pointwise in $e$. The difference tends to $0$ as $e\to0$ and as $e\to1$, and we claim no uniformity near these endpoints. The next proposition gives explicit bounds at finite $m$.
+
+\begin{proposition}\label{prop:finite}
+For positive integers $c_1<\dots<c_m$ and $0\le t\le1$ let $k=\floor{mt}$ and
+\begin{equation}\label{eq:N}
+ N(c,t)=\sum_{i=1}^kc_i+\ceil{(mt-k)\,c_{k+1}},
+\end{equation}
+with the last term omitted if $k=m$. Let $0\le e\le1$ and $f=1-e^2$. Then $R_e(E'_m)=\ceil{3mdf}$ if $f\le1/3$, $R_e(E'_m)=md+N\bigl((2d3^i)_i,(3f-1)/2\bigr)$ if $f\ge1/3$, and
+\begin{equation}\label{eq:finite}
+ N\bigl((d(1+2\cdot3^i))_i,f\bigr)\ \le\ \bR_e(H'_m)\ \le\ R_e(H'_m)\ \le\ N\bigl((3d3^i)_i,f\bigr).
+\end{equation}
+\end{proposition}
+\begin{proof}
+\step{st:finite} The number $N(c,t)$ counts the entries needed for mass $t$ from a list in which level $i$ has mass $1/m$ spread evenly over $c_i$ entries. The formulas for $E'_m$ restate step~\ref{st:scE}, and the upper bound for $H'_m$ keeps basis products in order of $i$. For the lower bound let $K_j$, $j=2,3,4$, be diagonal at site $1$ with squared multiplier $1/(1+2\cdot3^i)$ at the flag $(i,j)$ and $3^i/(1+2\cdot3^i)$ at the flags $(i,a)$, $a\ne j$. These add up to $1$ over $j$ at every flag. On the cut $1j$ versus the rest, each of the three blocks in level $i$ of $K_jH'_m$ has the squared singular value $1/(3md(1+2\cdot3^i))$, with total multiplicity $d(1+2\cdot3^i)$. The three lists agree, and each has mass $1/3$. Lemma~\ref{lem:meas} gives the left side of \eqref{eq:finite}.
+\end{proof}
+
+At error $1/10$ the values of $R_e(E'_m)$, the lower bound and the upper bound for $R_e(H'_m)$ are $(21,21,27)$ for $m=1$, $(230,231,320)$ for $m=2$ and $(2122,2143,3094)$ for $m=3$. These bounds do not separate the two costs at $m=1$, and at $m=2,3$ the certified difference is $1$ and $21$. At this error the content of Theorem~\ref{thm:scales} is asymptotic.
+
+\section{A simpler example and related work}\label{sec:related}
+
+\subsection{A simpler example with unequal dimensions}\label{sec:simple}
+
+The following pair is a short extension of a three-party example from an earlier unpublished note. It already shows that spectra on all seven cuts can match while the approximation costs grow differently.
+
+Let $n\ge2$ be even and $0<f<1$, where $f=1-e^2$ is the required squared fidelity. Put $p=\max(0,(3f-1)/2)$ and $q=(1-p)/3$. Parties $1,2,3$ hold a superposition of one product vector of weight $p$ and three branches of weight $q$ each, where a weight is a squared amplitude. A branch is a uniform entangled pair of size $n$ on one of the pairs $12$, $13$, $23$, with a fixed vector at the third site, and every pair occurs once. Different branches use orthogonal subspaces at every site. Party $4$ holds the four-valued branch label. For the comparison state keep the product vector of weight $p$, and replace the three branches by one product vector and two states $n^{-1/2}\sum_{i\le n}\ket{iii}$, again on orthogonal subspaces with the label at party $4$. The local dimensions are $2n+2$ for parties $1,2,3$ and $4$ for party $4$.
+
+\begin{proposition}\label{prop:simple}
+The two states have equal squared Schmidt spectra on all seven cuts. The comparison state is approximated with squared error at most $1-f$ by at most two product terms. For the other state at least $n(f-p)/(1-p)$ terms are needed, which is $n/3$ at $f=0.99$.
+\end{proposition}
+\begin{proof}
+\step{st:simspec} The cut between party $4$ and the rest has spectrum $p,q,q,q$ for both states. Every other cut splits parties $1,2,3$ into one site and two. In the first state the single site is entangled in two branches and not in the third. In the comparison state each of the two states $n^{-1/2}\sum_i\ket{iii}$ contributes $n$ values $q/n$. So both spectra consist of $p$, $q$ and $2n$ values $q/n$. If $p=0$ omit it.
+
+\step{st:simcost} Keeping the two product vectors of the comparison state captures $p+q\ge f$. For the other state project onto the three branches, and for each use a cut that separates its pair. A tensor of rank at most $r$ leaves squared error at least $3q\max(0,1-r/n)$ by Lemma~\ref{lem:trunc}. If this is at most $1-f$ then $r\ge n(f-p)/(1-p)$.
+\end{proof}
+
+The mechanism is the one used for Theorem~\ref{thm:main}. Both arguments use orthogonal flagged branches, change the cut of low rank from branch to branch, and bound the cost from below by projecting or measuring the branches. Theorem~\ref{thm:main} contributes no new lower-bound idea beyond this. It adds four equal growing local dimensions, maximally mixed one-party matrices, blocks in which all four parties are entangled, and exponents $1$ and $2$. Theorem~\ref{thm:scales} adds independence of the error. In the simpler example party $4$ has bounded dimension, the one-party spectra of the other parties are not flat, and the states depend on $f$. More elaborate modifications of the simpler example might also give the stronger properties. We have not excluded this.
+
+\subsection{Related work}\label{sec:literature}
+
+\emph{States with equal spectra.} Kraus \cite[Section~VI]{Kraus} gives for every $n>2$ two $n$-qubit states whose reduced matrices have equal eigenvalues for every subsystem and which are not equivalent under local unitaries. One is the complex conjugate of the other, so the two have the same tensor rank and the same $R_e$. Vandr\'e et al.\ \cite[Section~IV, Lemma~3]{Vandre} give two nine-qubit graph states that share all the marginal signatures considered there and are not equivalent under local unitaries. By Bennett et al.\ \cite[Theorem~1]{Bennett}, two pure states with equal one-party entropies are either equivalent under local unitaries or incomparable under exact local operations and classical communication. These results concern equivalence and conversion. They do not bound approximation costs.
+
+\emph{Bell pairs around a triangle.} For three parties, compare one maximally entangled pair of dimension $n$ on each of the three pairs of parties with one state $n^{-1}\sum_{i\le n^2}\ket{iii}$. Both have local dimension $n^2$ and maximally mixed one-party matrices. Bennett et al.\ \cite[Section~III.D]{Bennett} discuss the case $n=2$. The first tensor is the $n\times n$ matrix multiplication tensor \cite[Section~1.1]{CVZ}. In exact tensor rank the two growth exponents in $n$ are $\omega$ and $2$, so they differ if and only if $\omega>2$, which is not known. Theorem~\ref{thm:main} concerns a different pair, for four parties and at a fixed positive error.
+
+\emph{Bounds from cuts.} Christandl, Vrana and Zuiddam \cite[Example~1.1.21]{CVZ} bound the rank of graph tensors from below by flattening along a maximum cut. Cadney, Huber, Linden and Winter \cite[Theorems~1 and~2]{CHLW} prove inequalities between the Schmidt ranks of a state on its different bipartitions, and name tensor ranks of partitions as an open direction. Schatzki et al.\ \cite[Theorem~II.1]{Schatzki} bound the exact tensor rank of odd ring graph states. Bruzda, Friedland and \.Zyczkowski \cite{BFZ} discuss rank and border rank of pure states. Exact and asymptotic rank do not by themselves control the cost at a fixed positive error.
+
+\emph{Approximate rank.} De las Cuevas, Klingler and Netzer \cite[Definition~16 and Section~4.4]{DKN} define approximate rank as the least rank in an $\varepsilon$-ball and prove upper bounds independent of the dimension for elements of convex hulls of bounded sets. For general elements their bounds depend on a gauge function that measures the rescaling needed to enter the convex hull. Theorem~\ref{thm:main} gives lower bounds for explicit tensors. Drescher and Fawzi \cite[Conjecture~III.1]{DF} ask whether the min-entropies of all marginals can be smoothed by one nearby state. That is also a question about one approximant serving several cuts, but it concerns entropies of mixed states and not the rank of a pure tensor.
+
+The search was bounded and used general keywords. We did not find the statement of Theorem~\ref{thm:main} in the sources we checked. Novelty is unknown. The file \texttt{PRIORART.md} lists the statements compared.
+
+\section{Limitations and open questions}\label{sec:limits}
+
+\begin{enumerate}[label=\arabic*.,leftmargin=2em]
+\item The value of $R_{1/10}(H_d)$ is known only up to the interval in Theorem~\ref{thm:main}(c). Whether $R_{1/10}(H_3)$ is $745$ or $746$ is open.
+\item The pair $E_d,H_d$ is tuned to the error through the number of flags. Its exponents differ only for the errors in Proposition~\ref{prop:window}. The pair in Section~\ref{sec:scales} avoids this, with a small difference of exponents at small errors and no useful separation at small $m$.
+\item The separation in Theorem~\ref{thm:main} is a statement about growth. The certified ratio of the costs reaches $2$ only for $D$ above $10^5$.
+\item The hypothesis that $d$ is odd is used in \eqref{eq:minors}. For $d=2$ the block $M$ fails to have full rank on $14|23$, and the spectra of the two states differ there.
+\item No Hamiltonian, circuit, noise model or preparation procedure is considered.
+\item Variants in which every cut has a flat spectrum are not treated here.
+\end{enumerate}
+
+\section{Verification status and finite checks}\label{sec:status}
+
+Two independent AI referees examined the research note from which this report was written. Both found that Theorem~\ref{thm:main}, Theorem~\ref{thm:scales} and the comparison in Section~\ref{sec:simple} hold. The second referee also checked Propositions~\ref{prop:lu}, \ref{prop:window} and~\ref{prop:finite} and Remark~\ref{rem:unit}. The text of this report has not been independently reviewed. The file \texttt{proofs/CROSSWALK.md} maps each displayed statement to the reviewed step and marks the few items that only the drafter has checked. No human referee has reviewed the proofs, and nothing here is machine-checked in a proof assistant.
+
+The proofs do not depend on computation. The programs in \texttt{checks/} test finite instances in exact rational arithmetic with the Python standard library:
+\begin{verbatim}
+  python3 -I -B checks/run_all.py
+\end{verbatim}
+For $d=3,5,9$ they build the sparse tensors \eqref{eq:E} and \eqref{eq:H}, compute all seven spectra in two ways, compute the three lists \eqref{eq:lists}, and compare the formulas of Theorem~\ref{thm:main} and Proposition~\ref{prop:window} with direct truncation at ten error levels. They reproduce Table~\ref{tab:values} and the fractions in Example~\ref{ex:three}, check Section~\ref{sec:scales} for $m\le4$ and Section~\ref{sec:simple} for $n=2,4,8,20$. Corrupted inputs must be rejected. These include $d=2$, one orientation used for all three special flags, and a wrong multiplier in \eqref{eq:kappa}. No search for approximants with few terms is performed, and finite checks do not prove the theorems.
+
+\section*{Use of AI tools}
+
+The research, the proofs, the finite checks and the text of this report were produced with AI systems working under the author's direction. The research result was checked by two independent AI referees. The author takes responsibility for the content.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bennett}
+C.~H. Bennett, S.~Popescu, D.~Rohrlich, J.~A. Smolin and A.~V. Thapliyal, \emph{Exact and asymptotic measures of multipartite pure-state entanglement}, Phys. Rev. A \textbf{63} (2000), 012307. arXiv:quant-ph/9908073.
+
+\bibitem{BFZ}
+W.~Bruzda, S.~Friedland and K.~\.Zyczkowski, \emph{Rank of a tensor and quantum entanglement}, Linear Multilinear Algebra \textbf{72} (2024), 1796--1859, \href{https://doi.org/10.1080/03081087.2023.2211717}{doi:10.1080/03081087.2023.2211717}. arXiv:1912.06854.
+
+\bibitem{CHLW}
+J.~Cadney, M.~Huber, N.~Linden and A.~Winter, \emph{Inequalities for the ranks of multipartite quantum states}, Linear Algebra Appl. \textbf{452} (2014), 153--171. arXiv:1308.0539.
+
+\bibitem{CVZ}
+M.~Christandl, P.~Vrana and J.~Zuiddam, \emph{Asymptotic tensor rank of graph tensors: beyond matrix multiplication}, Comput. Complexity \textbf{28} (2019), 57--111. arXiv:1609.07476.
+
+\bibitem{DKN}
+G.~De~las~Cuevas, A.~Klingler and T.~Netzer, \emph{Approximate tensor decompositions: disappearance of many separations}, J. Math. Phys. \textbf{62} (2021), 093502. arXiv:2004.10219.
+
+\bibitem{DF}
+L.~Drescher and O.~Fawzi, \emph{On simultaneous min-entropy smoothing}, Proc. IEEE Int. Symp. Inform. Theory (2013), 161--165. arXiv:1312.7642.
+
+\bibitem{EY}
+C.~Eckart and G.~Young, \emph{The approximation of one matrix by another of lower rank}, Psychometrika \textbf{1} (1936), 211--218. \href{https://doi.org/10.1007/BF02288367}{doi:10.1007/BF02288367}.
+
+\bibitem{GKL}
+M.~Gaeta, A.~Klimov and J.~Lawrence, \emph{Maximally entangled states of four nonbinary particles}, Phys. Rev. A \textbf{91} (2015), 012332. Equation numbers refer to arXiv:1411.6178v2, p.~5.
+
+\bibitem{Kraus}
+B.~Kraus, \emph{Local unitary equivalence and entanglement of multipartite pure states}, Phys. Rev. A \textbf{82} (2010), 032121. arXiv:1005.5295.
+
+\bibitem{Schatzki}
+L.~Schatzki, L.~Ma, E.~Solomonik and E.~Chitambar, \emph{Tensor rank and other multipartite entanglement measures of graph states}, arXiv:2209.06320. Related publication: \href{https://doi.org/10.1103/PhysRevA.110.032409}{doi:10.1103/PhysRevA.110.032409}.
+
+\bibitem{Shitov}
+Y.~Shitov, \emph{Counterexamples to Strassen's direct sum conjecture}, Acta Math. \textbf{222} (2019), 363--379. \href{https://doi.org/10.4310/ACTA.2019.v222.n2.a3}{doi:10.4310/ACTA.2019.v222.n2.a3}.
+
+\bibitem{Vandre}
+L.~Vandr\'e, J.~de~Jong, F.~Hahn, A.~Burchardt, O.~G\"uhne and A.~Pappa, \emph{Distinguishing graph states by the properties of their marginals}, Phys. Rev. A \textbf{111} (2025), 052449. \href{https://doi.org/10.1103/PhysRevA.111.052449}{doi:10.1103/PhysRevA.111.052449}.
+
+\end{thebibliography}
+
+\end{document}
